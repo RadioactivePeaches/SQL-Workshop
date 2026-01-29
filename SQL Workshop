@@ -82,6 +82,8 @@ From Student
 WHERE GPA < 2;
 
 17. Show last name and the number of students in the family (having the same last name)
+
+
 18. Show the state names beginning with 'C'. Do not show duplicate names.
 19. Show unique student names.
 20. Show your record in the STUDENT table.
