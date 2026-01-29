@@ -1,0 +1,87 @@
+1. Show female students from NY whose GPA is not less than 2.5
+SELECT *
+FROM students
+WHERE GPA >=2.5
+AND gender = 'F'
+AND state = 'NY';
+
+2. Show all fields of course table in reverse column order
+SELECT Cname, CID
+FROM course;
+
+3. Show first name and last name of students from MA sorted by last name
+SELECT Firstname, Lastname
+FROM Student
+WHERE state = 'MA'
+GROUP BY 'LastName';
+
+4. Show all fields of students whose GPA are in the range of 2.0 to 3.0
+SELECT *
+FROM Students
+WHERE GPA BETWEEN 2.0 AND 3.0;
+
+5. Show all fields of students from highest to lowest GPA
+SELECT *
+FROM Students
+ORDER BY GPA DESC;
+
+6. Are there any students whose first name is the same as last name?
+SELECT *
+FROM Students
+WHERE FirstName = LastName;
+
+7. Show student ID, first name and last name of students with no GPA
+SELECT SID, FirstName, LastName
+FROM Student
+WHERE GPA IS NULL;
+
+8. Show all fields of students whose state is unknown
+SELECT *
+FROM Student
+WHERE STATE IS NULL;
+
+9. Show all fields of register for MIS2111 in 1/2015 semester
+SELECT *
+FROM Register
+WHERE CID = 'MIS2111'
+AND Semester = '1/2015';
+
+10. Show minimum and maximum GPA  of students from each state
+SELECT State, MIN(GPA), MAX(GPA)
+FROM Student
+GROUP BY State;
+
+11. How many students have the full GPA?
+SELECT COUNT(*)
+FROM Student
+WHERE GPA = 4.0;
+
+12. Show the average GPA of male and female students
+SELECT Gender, AVERAGE(GPA)
+FROM Student
+GROUP BY Gender;
+
+13. Show all fields of students whose name begins with 'An'
+SELECT *
+FROM Students
+WHERE FirstName = 'An%'
+
+14. Show all fields of students whose name ends with 'la'
+SELECT *
+FROM Students
+WHERE FirstName = '%la';
+
+15. Show all fields of students whose name contains 'co'
+SELECT *
+FROM Students
+WHERE FirstName = '%co%';
+
+16. How many students have GPA lower than 2?
+SELECT COUNT(*)
+From Student
+WHERE GPA < 2;
+
+17. Show last name and the number of students in the family (having the same last name)
+18. Show the state names beginning with 'C'. Do not show duplicate names.
+19. Show unique student names.
+20. Show your record in the STUDENT table.
