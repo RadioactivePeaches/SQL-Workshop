@@ -13,7 +13,7 @@ FROM course;
 SELECT Firstname, Lastname
 FROM Student
 WHERE state = 'MA'
-GROUP BY 'LastName';
+ORDER BY 'LastName';
 
 4. Show all fields of students whose GPA are in the range of 2.0 to 3.0
 SELECT *
@@ -57,24 +57,24 @@ FROM Student
 WHERE GPA = 4.0;
 
 12. Show the average GPA of male and female students
-SELECT Gender, AVERAGE(GPA)
+SELECT Gender, AVG(GPA)
 FROM Student
 GROUP BY Gender;
 
 13. Show all fields of students whose name begins with 'An'
 SELECT *
 FROM Students
-WHERE FirstName = 'An%'
+WHERE FirstName LIKE 'An%'
 
 14. Show all fields of students whose name ends with 'la'
 SELECT *
 FROM Students
-WHERE FirstName = '%la';
+WHERE FirstName LIKE '%la';
 
 15. Show all fields of students whose name contains 'co'
 SELECT *
 FROM Students
-WHERE FirstName = '%co%';
+WHERE FirstName LIKE '%co%';
 
 16. How many students have GPA lower than 2?
 SELECT COUNT(*)
@@ -82,8 +82,20 @@ From Student
 WHERE GPA < 2;
 
 17. Show last name and the number of students in the family (having the same last name)
-
+SELECT LastName, COUNT(*)
+FROM Student
+GROUP BY LastName;
 
 18. Show the state names beginning with 'C'. Do not show duplicate names.
+SELECT DISTINCT State
+FROM Student
+WHERE State LIKE 'C%';
+
 19. Show unique student names.
+SELECT DISTINCT FirstName, LastName
+FROM Student;
+
 20. Show your record in the STUDENT table.
+SELECT *
+FROM Student
+WHERE SID = 'S0XX';
